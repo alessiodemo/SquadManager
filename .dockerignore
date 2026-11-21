@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+dist
+.env
+.env.*
+coverage
+.vscode
+.idea
+*.log
+target
+__pycache__
+*.pyc
