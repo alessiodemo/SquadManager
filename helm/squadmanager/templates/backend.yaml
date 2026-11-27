@@ -50,13 +50,28 @@ spec:
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: squadmanager-secret
+                  name: {{ .Values.secrets.existingSecret | default "squadmanager-secret" }}
                   key: POSTGRES_PASSWORD
             - name: LLM_SERVICE_URL
               valueFrom:
                 configMapKeyRef:
                   name: squadmanager-config
                   key: LLM_SERVICE_URL
+            - name: QDRANT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: squadmanager-config
+                  key: QDRANT_URL
+            - name: QDRANT_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: squadmanager-config
+                  key: QDRANT_COLLECTION
+            - name: QDRANT_VECTOR_SIZE
+              valueFrom:
+                configMapKeyRef:
+                  name: squadmanager-config
+                  key: QDRANT_VECTOR_SIZE
             - name: PORT
               valueFrom:
                 configMapKeyRef:
@@ -65,7 +80,7 @@ spec:
             - name: FOOTBALL_DATA_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: squadmanager-secret
+                  name: {{ .Values.secrets.existingSecret | default "squadmanager-secret" }}
                   key: FOOTBALL_DATA_TOKEN
           resources:
             requests:

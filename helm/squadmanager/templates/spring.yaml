@@ -32,7 +32,7 @@ spec:
             - name: SPRING_DATASOURCE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: squadmanager-secret
+                  name: {{ .Values.secrets.existingSecret | default "squadmanager-secret" }}
                   key: POSTGRES_PASSWORD
           resources:
             requests:

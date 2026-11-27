@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress 
 metadata:
   name: squadmanager-ingress
-  namespace: squadmanager
+  namespace: {{ .Values.namespace }}
 spec:
   ingressClassName: nginx
   rules:

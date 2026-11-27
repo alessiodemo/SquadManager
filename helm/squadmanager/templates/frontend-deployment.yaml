@@ -28,11 +28,11 @@ spec:
             - containerPort: 80
           resources:
             requests:
-              cpu: "50m"
-              memory: "64Mi"
+              cpu: {{ .Values.resources.frontend.requests.cpu }}
+              memory: {{ .Values.resources.frontend.requests.memory }}
             limits:
-              cpu: "200m"
-              memory: "128Mi"
+              cpu: {{ .Values.resources.frontend.limits.cpu }}
+              memory: {{ .Values.resources.frontend.limits.memory }}
           readinessProbe:
             httpGet:
               path: /

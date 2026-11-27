@@ -4,22 +4,26 @@ images:
   frontend:
     repository: squadmanager/frontend
     tag: "1.0.0"
-    pullPolicy: Never
+    pullPolicy: IfNotPresent
   backend:
     repository: squadmanager/backend
     tag: "1.0.0"
-    pullPolicy: Never
+    pullPolicy: IfNotPresent
   llm:
     repository: squadmanager/llm-service
     tag: "1.0.0"
-    pullPolicy: Never
+    pullPolicy: IfNotPresent
   spring:
     repository: squadmanager/spring
     tag: "1.0.0"
-    pullPolicy: Never
+    pullPolicy: IfNotPresent
   postgres:
     repository: postgres
     tag: "15"
+    pullPolicy: IfNotPresent
+  qdrant:
+    repository: qdrant/qdrant
+    tag: "v1.14.1"
     pullPolicy: IfNotPresent
 
 replicas:
@@ -27,6 +31,28 @@ replicas:
   backend: 2
   llm: 1
   spring: 1
+  qdrant: 1
+
+qdrant:
+  collection: squad_manager_knowledge
+  vectorSize: "1536"
+
+persistence:
+  postgres:
+    size: 1Gi
+    storageClassName: ""
+  qdrant:
+    size: 1Gi
+    storageClassName: ""
+
+secrets:
+  create: true
+  existingSecret: ""
+  # Pass real values at deploy time via --set secrets.postgresPassword=... (never commit real secrets)
+  postgresPassword: "changeme"
+  footballDataToken: ""
+  openrouterApiKey: ""
+  llmProvider: "anthropic/claude-sonnet-4"
 
 resources:
   frontend:
@@ -64,6 +90,13 @@ resources:
     limits:
       cpu: "500m"
       memory: "512Mi"
+  qdrant:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
 
 hpa:
   enabled: true
@@ -71,4 +104,3 @@ hpa:
   maxReplicas: 5
   cpuUtilization: 60
   memoryUtilization: 70
-

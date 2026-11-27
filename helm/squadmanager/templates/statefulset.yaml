@@ -29,7 +29,7 @@ spec:
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: squadmanager-secret
+                  name: {{ .Values.secrets.existingSecret | default "squadmanager-secret" }}
                   key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
               valueFrom:
@@ -38,19 +38,19 @@ spec:
                   key: POSTGRES_DB
           resources:
             requests:
-              cpu: "250m"
-              memory: "256Mi"
+              cpu: {{ .Values.resources.postgres.requests.cpu }}
+              memory: {{ .Values.resources.postgres.requests.memory }}
             limits:
-              cpu: "500m"
-              memory: "512Mi"
+              cpu: {{ .Values.resources.postgres.limits.cpu }}
+              memory: {{ .Values.resources.postgres.limits.memory }}
           readinessProbe:
             exec:
-              command: ["pg_isready", "-U", "postgres"]
+              command: ["pg_isready", "-U", "postgres", "-d", "squad_manager"]
             initialDelaySeconds: 10
             periodSeconds: 5
           livenessProbe:
             exec:
-              command: ["pg_isready", "-U", "postgres"]
+              command: ["pg_isready", "-U", "postgres", "-d", "squad_manager"]
             initialDelaySeconds: 30
             periodSeconds: 10
           volumeMounts:
@@ -61,6 +61,9 @@ spec:
         name: postgres-data
       spec:
         accessModes: ["ReadWriteOnce"]
+        {{- if .Values.persistence.postgres.storageClassName }}
+        storageClassName: {{ .Values.persistence.postgres.storageClassName | quote }}
+        {{- end }}
         resources:
           requests:
-            storage: 1Gi
+            storage: {{ .Values.persistence.postgres.size }}

@@ -28,7 +28,7 @@ spec:
             - containerPort: 8000
           envFrom:
             - secretRef:
-                name: squadmanager-secret
+                name: {{ .Values.secrets.existingSecret | default "squadmanager-secret" }}
           resources:
             requests:
               cpu: {{ .Values.resources.llm.requests.cpu }}

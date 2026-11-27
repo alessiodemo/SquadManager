@@ -10,3 +10,6 @@ data:
   PORT: "3000"
   POSTGRES_DB: "squad_manager"
   POSTGRES_USER: "postgres"
+  QDRANT_URL: "http://qdrant-svc:6333"
+  QDRANT_COLLECTION: {{ .Values.qdrant.collection | quote }}
+  QDRANT_VECTOR_SIZE: {{ .Values.qdrant.vectorSize | quote }}
